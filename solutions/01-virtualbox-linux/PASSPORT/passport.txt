@@ -1,0 +1,22 @@
+===Date and host===
+Mon Sep 28 03:17:55 PM EDT 2026
+db
+
+===User Info===
+Selected user:
+root
+Active users:
+root     pts/1        2026-09-28 14:35
+obama    seat0        2026-09-28 13:47
+obama    tty1         2026-09-28 13:47
+
+===Selected Dir and files===
+/home/obama/Downloads
+Content:
+total 24
+drwxr-xr-x  5 obama obama 4096 Sep 28 15:17 .
+drwx------ 14 obama obama 4096 Sep 28 14:39 ..
+drwxr-xr-x  4 root  root  4096 Sep 28 15:11 PASSPORT
+drwxrwxr-x  2 obama obama 4096 Sep 28 14:40 s
+drwxrwxr-x  2 obama obama 4096 Sep 28 14:43 s1
+-rwxrwxr-x  1 obama obama  859 Sep 28 15:17 scipt_pass.sh
