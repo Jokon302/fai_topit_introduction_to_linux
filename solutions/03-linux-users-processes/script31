@@ -1,0 +1,32 @@
+#!/bin/bash
+
+if [ "$#" -ne 2 ]; then
+    echo "Ошибка: требуется ровно 2 параметра." >&2
+    echo "Использование: $0 <количество> <начальный_номер>" >&2
+    exit 1
+fi
+
+count=$1
+start=$2
+
+if ! [[ "$count" =~ ^[0-9]+$ ]] || ! [[ "$start" =~ ^[0-9]+$ ]]; then
+    echo "Ошибка: параметры должны быть целыми неотрицательными числами." >&2
+    exit 1
+fi
+
+if [ "$(id -u)" -ne 0 ]; then
+    echo "Ошибка: скрипт нужно запускать от root (sudo $0 $count $start)." >&2
+    exit 2
+fi
+
+for ((n = start; n < start + count; n++)); do
+    name="u$n"
+    if id "$name" >/dev/null 2>&1; then
+        echo "Пользователь $name уже существует, пропускаю."
+        continue
+    fi
+    adduser --disabled-password --gecos "" "$name" >/dev/null
+    echo "$name:DerParol$n" | chpasswd
+    echo "Создан пользователь $name (пароль DerParol$n)."
+done
+
