@@ -1,0 +1,20 @@
+#!/bin/bash
+
+count=0
+
+echo "Вводите целые числа (ввод завершится при первом чётном числе):"
+
+while read -r num; do
+    if ! [[ "$num" =~ ^-?[0-9]+$ ]]; then
+        echo "Ошибка: введите корректное целое число."
+        continue
+    fi
+
+    count=$((count + 1))
+
+    if [ $((num % 2)) -eq 0 ]; then
+        break
+    fi
+done
+
+echo "Количество считанных чисел: $count"

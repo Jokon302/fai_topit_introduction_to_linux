@@ -1,0 +1,42 @@
+#!/bin/bash
+
+required_apps=("nano" "vi" "links")
+
+for app in "${required_apps[@]}"; do
+    if ! which "$app" >/dev/null 2>&1; then
+        echo "Ошибка: программа '$app' не найдена в системе."
+        echo "Установите её через пакетный менеджер: sudo apt update && sudo apt install $app"
+        exit 1
+    fi
+done
+
+echo "=============================="
+echo "      ТЕКСТОВОЕ МЕНЮ          "
+echo "=============================="
+echo "1. Запустить текстовый редактор nano"
+echo "2. Запустить текстовый редактор vi"
+echo "3. Запустить веб-браузер links"
+echo "4. Выход из меню"
+echo "=============================="
+
+read -p "Выберите пункт (1-4): " choice
+
+case "$choice" in
+    1)
+        nano
+        ;;
+    2)
+        vi
+        ;;
+    3)
+        links
+        ;;
+    4)
+        echo "Завершение работы меню."
+        exit 0
+        ;;
+    *)
+        echo "Некорректный выбор. Допустимы только пункты 1, 2, 3 или 4."
+        exit 1
+        ;;
+esac

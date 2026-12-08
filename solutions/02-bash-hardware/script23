@@ -1,0 +1,33 @@
+#!/bin/bash
+
+OPERATIONS=100
+NUM1="3.1415926535"
+NUM2="3.1415926535"
+
+run_calculations() {
+    for ((i = 1; i <= OPERATIONS; i++)); do
+        echo "scale=10; $NUM1 * $NUM2" | bc >/dev/null
+    done
+}
+
+echo "Запуск теста производительности CPU ($OPERATIONS операций умножения)..."
+
+START_TIME=$(date +%s%N)
+run_calculations
+END_TIME=$(date +%s%N)
+
+ELAPSED_NS=$((END_TIME - START_TIME))
+ELAPSED_SEC=$(echo "scale=6; $ELAPSED_NS / 1000000000" | bc)
+
+if [ "$(echo "$ELAPSED_SEC > 0" | bc)" -eq 1 ]; then
+    FLOPS=$(echo "scale=2; $OPERATIONS / $ELAPSED_SEC" | bc)
+else
+    FLOPS="N/A"
+fi
+
+echo "========================================"
+echo "Результаты оценки производительности:"
+echo "Количество операций: $OPERATIONS"
+echo "Затраченное время:   $ELAPSED_SEC сек."
+echo "Оценка скорости:     $FLOPS FLOPS"
+echo "========================================"
