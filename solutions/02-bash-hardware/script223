@@ -1,0 +1,19 @@
+#!/bin/bash
+
+result=""
+
+echo "Вводите строки по одной (для завершения введите 'q'):"
+
+while read -r line; do
+    if [ "$line" = "q" ]; then
+        break
+    fi
+    if [ -z "$result" ]; then
+        result="$line"
+    else
+        result="$result $line"
+    fi
+done
+
+echo "Результат:"
+echo "$result"

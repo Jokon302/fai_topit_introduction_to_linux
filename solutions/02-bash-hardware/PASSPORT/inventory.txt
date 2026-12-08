@@ -1,0 +1,61 @@
+===Date and host===
+Tue Oct 13 07:45:51 PM EDT 2026
+db
+
+===OS and Kernel===
+OS: Debian GNU/Linux 13 (trixie)
+Kernel: Linux 6.12.94+deb13-amd64 x86_64
+
+===User Info===
+Selected user:
+root
+Active users:
+obama    seat0        2026-10-13 18:12
+obama    tty1         2026-10-13 18:12
+
+===CPU and Memory===
+CPU Model: AMD Ryzen 7 8845HS w/ Radeon 780M Graphics
+CPU MHz: 3792.632
+Cores: 4
+Cache:
+L1d cache:                               128 KiB (4 instances)
+L1i cache:                               128 KiB (4 instances)
+L2 cache:                                4 MiB (4 instances)
+L3 cache:                                64 MiB (4 instances)
+MemTotal:        6066552 kB
+
+===Motherboard and BIOS===
+Board: VirtualBox
+BIOS Version: VirtualBox
+BIOS Date: 12/01/2006
+
+===PCI Devices===
+00:00.0 Host bridge: Intel Corporation 440FX - 82441FX PMC [Natoma] (rev 02)
+00:01.0 ISA bridge: Intel Corporation 82371SB PIIX3 ISA [Natoma/Triton II]
+00:01.1 IDE interface: Intel Corporation 82371AB/EB/MB PIIX4 IDE (rev 01)
+00:02.0 VGA compatible controller: VMware SVGA II Adapter
+00:03.0 Ethernet controller: Intel Corporation 82540EM Gigabit Ethernet Controller (rev 02)
+00:04.0 System peripheral: InnoTek Systemberatung GmbH VirtualBox Guest Service
+00:05.0 Multimedia audio controller: Intel Corporation 82801AA AC'97 Audio Controller (rev 01)
+00:06.0 USB controller: Apple Inc. KeyLargo/Intrepid USB
+00:07.0 Bridge: Intel Corporation 82371AB/EB/MB PIIX4 ACPI (rev 08)
+00:0b.0 USB controller: Intel Corporation 82801FB/FBM/FR/FW/FRW (ICH6 Family) USB2 EHCI Controller
+00:0d.0 SATA controller: Intel Corporation 82801HM/HEM (ICH8M/ICH8M-E) SATA Controller [AHCI mode] (rev 02)
+
+===Selected Dir and files===
+/home/obama/lab02
+Content:
+total 80
+drwxrwx---  3 obama obama  4096 Oct 13 19:45 .
+drwx------ 16 obama obama  4096 Oct 13 19:21 ..
+-rw-------  1 obama obama    95 Oct 13 19:06 blacklist-sound.conf
+drwxr-xr-x  4 obama obama  4096 Oct 13 19:45 PASSPORT
+-rwx--x---  1 obama obama   311 Oct 13 19:06 script221
+-rwx--x---  1 obama obama   544 Oct 13 19:06 script222
+-rwx--x---  1 obama obama   349 Oct 13 19:06 script223
+-rwx--x---  1 obama obama   476 Oct 13 19:06 script224
+-rwx--x---  1 obama obama  1186 Oct 13 19:06 script225
+-rwx--x---  1 obama obama   626 Oct 13 19:06 script226
+-rwx--x---  1 obama obama   986 Oct 13 19:06 script23
+-rwx--x---  1 obama obama  2597 Oct 13 19:45 script_passport_v2.sh
+-rw-------  1 obama obama 30474 Oct 13 19:19 СкобелевК3121Linux.md
