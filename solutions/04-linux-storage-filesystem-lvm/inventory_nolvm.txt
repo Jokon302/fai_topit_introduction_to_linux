@@ -1,0 +1,162 @@
+Отчёт сформирован в режиме: root (для чтения /etc/shadow, sshd -T, chage, blockdev, blkid и LVM нужны root или sudo)
+Версия формата отчёта: v4
+
+===Date and host===
+Tue Dec  8 19:20:00 EST 2026
+db
+
+===OS and Kernel===
+OS: Debian GNU/Linux 13 (trixie)
+Kernel: Linux 6.12.94+deb13-amd64 x86_64
+
+===User Info===
+Selected user:
+root
+Active users:
+obama    sshd         2026-12-08 19:05 (10.0.2.2)
+
+===CPU and Memory===
+CPU Model: AMD Ryzen 7 8845HS w/ Radeon 780M Graphics
+CPU MHz: 3792.608
+Cores: 4
+Cache:
+L1d cache:                               128 KiB (4 instances)
+L1i cache:                               128 KiB (4 instances)
+L2 cache:                                4 MiB (4 instances)
+L3 cache:                                64 MiB (4 instances)
+MemTotal:        6066552 kB
+
+===Motherboard and BIOS===
+Board: VirtualBox
+BIOS Version: VirtualBox
+BIOS Date: 12/01/2006
+
+===PCI Devices===
+00:00.0 Host bridge: Intel Corporation 440FX - 82441FX PMC [Natoma] (rev 02)
+00:01.0 ISA bridge: Intel Corporation 82371SB PIIX3 ISA [Natoma/Triton II]
+00:01.1 IDE interface: Intel Corporation 82371AB/EB/MB PIIX4 IDE (rev 01)
+00:02.0 VGA compatible controller: VMware SVGA II Adapter
+00:03.0 Ethernet controller: Intel Corporation 82540EM Gigabit Ethernet Controller (rev 02)
+00:04.0 System peripheral: InnoTek Systemberatung GmbH VirtualBox Guest Service
+00:05.0 Multimedia audio controller: Intel Corporation 82801AA AC'97 Audio Controller (rev 01)
+00:06.0 USB controller: Apple Inc. KeyLargo/Intrepid USB
+00:07.0 Bridge: Intel Corporation 82371AB/EB/MB PIIX4 ACPI (rev 08)
+00:0b.0 USB controller: Intel Corporation 82801FB/FBM/FR/FW/FRW (ICH6 Family) USB2 EHCI Controller
+00:0d.0 SATA controller: Intel Corporation 82801HM/HEM (ICH8M/ICH8M-E) SATA Controller [AHCI mode] (rev 02)
+
+===Selected Dir and files===
+/home/saa-1
+Content:
+total 96
+drwx------  6 saa-1 saa-1  4096 Dec  8 19:20 .
+drwxr-xr-x 10 root  root   4096 Nov 10 14:34 ..
+-rw-------  1 saa-1 saa-1   920 Nov 25 02:40 .bash_history
+-rw-r--r--  1 saa-1 saa-1   220 Nov 10 13:27 .bash_logout
+-rw-r--r--  1 saa-1 saa-1  3526 Nov 10 13:27 .bashrc
+drwx------  3 saa-1 saa-1  4096 Nov 25 00:15 .config
+-rw-r--r--  1 saa-1 saa-1  5290 Nov 10 13:27 .face
+lrwxrwxrwx  1 saa-1 saa-1     5 Nov 10 13:27 .face.icon -> .face
+drwx------  4 saa-1 saa-1  4096 Nov 10 13:49 .local
+-rw-------  1 saa-1 saa-1     0 Nov 24 23:26 nohup.out
+drwxrwxr-x  4 saa-1 saa-1  4096 Dec  8 19:20 PASSPORT
+-rw-r--r--  1 saa-1 saa-1   807 Nov 10 13:27 .profile
+-rwxrwxr-x  1 saa-1 saa-1  1031 Nov 10 14:33 script31
+-rwxrwxr-x  1 saa-1 saa-1   211 Nov 24 16:32 script32
+-rw-rw-r--  1 saa-1 saa-1   195 Nov 24 23:27 script32.log
+-rwxrwxr-x  1 saa-1 saa-1  7947 Nov 25 01:03 script_passport_v3.sh
+-rwxr-xr-x  1 saa-1 saa-1 18750 Dec  8 19:20 script_passport_v4.sh
+drwx------  2 saa-1 saa-1  4096 Nov 24 16:30 .ssh
+-rw-r--r--  1 saa-1 saa-1     0 Nov 25 01:35 .sudo_as_admin_successful
+-rw-r--r--  1 saa-1 saa-1     9 Nov 10 13:49 t1.txt
+-rw-rw-r--  1 saa-1 saa-1    10 Nov 10 13:50 t2.txt
+
+===Пользователи===
+USER         UID    GROUPS                                   LAST LOGIN                   PASSWORD CHANGED
+root         0      root                                     pts/4 Wed Nov 25 01:03:34 -0500 2026 Nov 10, 2026
+obama        1000   obama,cdrom,floppy,sudo,audio,dip,video,plugdev,users,netdev,scanner,bluetooth,lpadmin ssh 10.0.2.2 Tue Dec 8 19:05:00 -0500 2026 Sep 09, 2026
+saa-1        1001   saa-1,sudo,users                         ssh 10.0.2.2 Tue Dec 8 19:35:41 -0500 2026 Nov 24, 2026
+u1           1002   u1,users,project                         pts/3 Tue Nov 24 23:21:47 -0500 2026 Nov 10, 2026
+u2           1003   u2,users,project                         Tue Dec 8 19:15:00 -0500 2026 Nov 25, 2026
+u3           1004   u3,users,project                         tty5 Wed Nov 25 00:14:55 -0500 2026 Nov 10, 2026
+u4           1005   u4,users,sec2ro                          Tue Nov 24 16:30:48 -0500 2026 Nov 10, 2026
+u5           1006   u5,users,sec2ro                          Tue Nov 24 16:30:25 -0500 2026 Nov 10, 2026
+saa          1009   saa,users                                pts/1 Tue Nov 24 15:16:48 -0500 2026 Nov 24, 2026
+
+--- lslogins (для сравнения) ---
+USER   UID  LAST-LOGIN  PWD-CHANGE
+root     0 Nov10/13:41 Nov09/19:00
+obama 1000       18:49 Sep08/20:00
+saa-1 1001 Nov24/23:37 Nov23/19:00
+u1    1002 Nov24/23:21 Nov09/19:00
+u2    1003 Nov10/12:07 Nov24/19:00
+u3    1004 Nov24/15:10 Nov09/19:00
+u4    1005 Nov24/16:30 Nov09/19:00
+u5    1006 Nov24/16:30 Nov09/19:00
+saa   1009 Nov24/15:16 Nov23/19:00
+
+===Параметры sshd===
+port                     22             (значение по умолчанию)
+logingracetime           30             (задан явно в конфигурации)
+maxauthtries             2              (задан явно в конфигурации)
+permitrootlogin          no             (задан явно в конфигурации)
+pubkeyauthentication     yes            (задан явно в конфигурации)
+passwordauthentication   no             (задан явно в конфигурации)
+
+===Топ-5 процессов по памяти===
+    PID    PPID USER     %MEM CMD
+   2182    2149 sddm      5.7 /usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-OjlLaU --theme /usr/share/sddm/themes/debian-theme
+   2141    2127 root      1.1 /usr/lib/xorg/Xorg -nolisten tcp -background none -seat seat0 vt2 -auth /run/sddm/xauth_MeOfUz -noreset -displayfd 16
+   2149    2127 root      0.4 /usr/lib/x86_64-linux-gnu/sddm/sddm-helper --socket /tmp/sddm-auth-b15e5f7d-a625-4aef-babf-dd7f393a8833 --id 2 --start /usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-OjlLaU --theme /usr/share/sddm/themes/debian-theme --user sddm --greeter
+   2127       1 root      0.4 /usr/bin/sddm
+   2101    1825 obama     0.3 /usr/bin/dbus-daemon --session --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+
+===Подозрительные учётные записи===
+Пользователи с пустым паролем в /etc/shadow:
+  (нет)
+Пользователи с UID 0, кроме root:
+  (нет)
+
+===Файлы с suid (/usr/bin, /usr/sbin)===
+-rwsr-xr-x 1 root root 306456 Apr 11  2026 /usr/bin/sudo
+-rwsr-xr-x 1 root root 118168 Apr 19  2025 /usr/bin/passwd
+-rwsr-xr-x 1 root root 84360 Jul 31 11:34 /usr/bin/su
+-rwsr-xr-x 1 root root 70888 Apr 19  2025 /usr/bin/chfn
+-rwsr-xr-x 1 root root 72072 Jul 31 11:34 /usr/bin/mount
+-rwsr-xr-x 1 root root 52936 Apr 19  2025 /usr/bin/chsh
+-rwsr-xr-x 1 root root 166848 Apr 16  2026 /usr/bin/ntfs-3g
+-rwsr-xr-x 1 root root 88568 Apr 19  2025 /usr/bin/gpasswd
+-rwsr-xr-x 1 root root 55688 Jul 31 11:34 /usr/bin/umount
+-rwsr-xr-x 1 root root 18816 Jul 31 11:34 /usr/bin/newgrp
+-rwsr-xr-x 1 root root 39224 Jul 16  2025 /usr/bin/fusermount3
+-rwsr-xr-- 1 root dip 428424 Feb 17  2025 /usr/sbin/pppd
+
+===Диски===
+DEVICE       SIZE     SECTOR_B     SECTORS        MODEL
+/dev/sda     2G       512          4194304        VBOX HARDDISK
+/dev/sdb     20G      512          41943040       VBOX HARDDISK
+
+===Разделы===
+PARTITION      DISK         SIZE     PTTYPE   PARTUUID
+/dev/sda1      /dev/sda     2G       gpt      833ac0b0-42b3-4860-b7bf-1b097dfcc036
+/dev/sdb1      /dev/sdb     18.9G    dos      aa67e7a9-01
+/dev/sdb2      /dev/sdb     1K       dos      aa67e7a9-02
+/dev/sdb5      /dev/sdb     1.1G     dos      aa67e7a9-05
+
+===Файловые системы===
+DEVICE                       FSTYPE       UUID                                   LABEL            SIZE     USED     USE%   MOUNTPOINT
+/dev/sda1                    ext4         106289c5-7301-4704-b93b-ad6bc636df3a   —                2.0G     284K     1%     /mnt/disk1
+/dev/sdb1                    ext4         c8a937e2-877d-4042-8600-e0a3bcc53f2e   —                19G      7.0G     40%    /
+/dev/sdb2                    —            —                                      —                —        —        —      —
+/dev/sdb5                    swap         a9b8f478-886c-4869-a2e1-5febdf3d01fa   —                1.1G     —        —      [SWAP]
+/dev/sr0                     iso9660      2026-08-13-20-53-28-46                 VBox_GAs_7.2.16  50.6M    —        —      —
+
+===Точки монтирования===
+SOURCE                       TARGET               FSTYPE     OPTIONS
+/dev/sdb1                    /                    ext4       rw,relatime,errors=remount-ro
+/dev/sda1                    /mnt/disk1           ext4       rw,relatime
+
+Сверка с /etc/fstab (записи без смонтированной ФС):
+  [НЕ СМОНТИРОВАНО] /dev/sr0 -> /media/cdrom0 (udf,iso9660, user,noauto)
+
+===LVM===
+LVM не используется
