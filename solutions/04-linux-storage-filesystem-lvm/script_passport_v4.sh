@@ -8,7 +8,6 @@ LOG_FILE="$PASSPORT_DIR/log/inventory.log"
 REPORT="$PASSPORT_DIR/inventory.txt"
 FORMAT_VERSION="v4"
 SUDO=""
-RUN_MODE=""
 
 usage() {
     echo "Использование: $0 [-o файл_отчёта] [-h]"
@@ -17,10 +16,8 @@ usage() {
 }
 
 die() {
-    local msg="$1"
-    local code="${2:-1}"
-    echo "Ошибка: $msg" >&2
-    exit "$code"
+    echo "Ошибка: $1" >&2
+    exit "${2:-1}"
 }
 
 cleanup() {
@@ -61,37 +58,6 @@ write_section() {
 
 log_run() {
     echo "Script start at $(date) report-format=$FORMAT_VERSION mode=$RUN_MODE user=$(whoami) report=$REPORT" >> "$LOG_FILE"
-}
-
-pad_col() {
-    local val="$1" w="$2"
-    [ "$val" = "—" ] && w=$((w + 2))
-    printf "%-${w}s" "$val"
-}
-
-# Извлечение значения KEY="VALUE" из вывода lsblk -P
-parse_lsblk_kv() {
-    awk -v keys="$1" '
-    function get_kv(line, key,    re, s) {
-        re = "(^|[[:space:]])" key "=\"[^\"]*\""
-        if (match(line, re)) {
-            s = substr(line, RSTART, RLENGTH)
-            sub(/^[^"]*"/, "", s)
-            sub(/"$/, "", s)
-            return s
-        }
-        return ""
-    }
-    BEGIN { n = split(keys, klist, ",") }
-    {
-        out = ""
-        for (i = 1; i <= n; i++) {
-            val = get_kv($0, klist[i])
-            gsub(/\|/, "/", val)
-            out = (i == 1 ? val : out "|" val)
-        }
-        print out
-    }'
 }
 
 # ---------- разбор параметров ----------
@@ -198,7 +164,7 @@ ps -eo pid,ppid,user,%mem,cmd --sort=-%mem | head -n 6 > "$TMP_DIR/top5.tmp"
 # --- файлы с suid ---
 find /usr/bin /usr/sbin -type f -perm -4000 -exec ls -l {} \; 2>/dev/null > "$TMP_DIR/suid.tmp"
 
-# --- 1. Диски (ПР №4) ---
+# --- диски ---
 HAVE_LSBLK=0
 HAVE_BLKID=0
 HAVE_BLOCKDEV=0
@@ -209,87 +175,69 @@ check_tool blockdev util-linux && HAVE_BLOCKDEV=1
 check_tool findmnt util-linux && HAVE_FINDMNT=1
 
 if [ "$HAVE_LSBLK" -eq 1 ]; then
-    $SUDO env LC_ALL=C lsblk -dn -e7 -p -P -o NAME,SIZE,MODEL,TYPE 2>/dev/null | parse_lsblk_kv "NAME,SIZE,MODEL,TYPE" > "$TMP_DIR/disks_raw.tmp"
     {
-        printf "%-12s %-8s %-12s %-14s %s\n" "DEVICE" "SIZE" "SECTOR_B" "SECTORS" "MODEL"
-        while IFS='|' read -r dev size model dtype; do
-            [ "$dtype" != "disk" ] && continue
-            ss="—"
-            sz="—"
+        printf "%-12s %-8s %-10s %-12s %s\n" "DEVICE" "SIZE" "SECTOR_B" "SECTORS" "MODEL"
+        $SUDO env LC_ALL=C lsblk -dn -e7 -p -P -o NAME,SIZE,MODEL,TYPE 2>/dev/null | \
+            awk -F'"' '$8 == "disk" {print $2 "|" $4 "|" $6}' | while IFS='|' read -r dev size model; do
+            ss="-"
+            sz="-"
             if [ "$HAVE_BLOCKDEV" -eq 1 ]; then
-                v_ss=$($SUDO env LC_ALL=C blockdev --getss "$dev" 2>/dev/null)
-                v_sz=$($SUDO env LC_ALL=C blockdev --getsz "$dev" 2>/dev/null)
-                [ -n "$v_ss" ] && ss="$v_ss"
-                [ -n "$v_sz" ] && sz="$v_sz"
+                ss=$($SUDO env LC_ALL=C blockdev --getss "$dev" 2>/dev/null)
+                sz=$($SUDO env LC_ALL=C blockdev --getsz "$dev" 2>/dev/null)
+                [ -z "$ss" ] && ss="-"
+                [ -z "$sz" ] && sz="-"
             fi
-            [ -z "$model" ] && model="—"
-            printf "%s %s %s %s %s\n" "$(pad_col "$dev" 12)" "$(pad_col "${size:-—}" 8)" "$(pad_col "$ss" 12)" "$(pad_col "$sz" 14)" "$model"
-        done < "$TMP_DIR/disks_raw.tmp"
+            [ -z "$size" ] && size="-"
+            [ -z "$model" ] && model="-"
+            printf "%-12s %-8s %-10s %-12s %s\n" "$dev" "$size" "$ss" "$sz" "$model"
+        done
     } > "$TMP_DIR/disks.tmp"
 fi
 
-# --- 2. Разделы (ПР №4) ---
+# --- разделы ---
 if [ "$HAVE_LSBLK" -eq 1 ]; then
-    $SUDO env LC_ALL=C lsblk -n -e7 -p -P -o NAME,PKNAME,TYPE,SIZE,PTTYPE,PARTUUID 2>/dev/null | parse_lsblk_kv "NAME,PKNAME,TYPE,SIZE,PTTYPE,PARTUUID" > "$TMP_DIR/parts_raw.tmp"
+    $SUDO env LC_ALL=C lsblk -n -e7 -p -P -o NAME,PKNAME,TYPE,SIZE,PTTYPE,PARTUUID 2>/dev/null | \
+        awk -F'"' '{print $2 "|" $4 "|" $6 "|" $8 "|" $10 "|" $12}' > "$TMP_DIR/parts_raw.tmp"
     {
         printf "%-14s %-12s %-8s %-8s %s\n" "PARTITION" "DISK" "SIZE" "PTTYPE" "PARTUUID"
         awk -F'|' '
-        $3 == "disk" {
-            disk_pt[$1] = $5
-            disks[++dc] = $1
-        }
-        $3 == "part" {
-            has_part[$2] = 1
-            print $1 "|" $2 "|" $4 "|" $5 "|" $6
-        }
+        $3 == "disk" { disk_pt[$1] = $5; disks[++n] = $1 }
+        $3 == "part" { has_part[$2] = 1; print $1 "|" $2 "|" $4 "|" $5 "|" $6 }
         END {
-            for (i = 1; i <= dc; i++) {
+            for (i = 1; i <= n; i++) {
                 d = disks[i]
-                if (!has_part[d]) {
-                    print "—|" d "|—|" disk_pt[d] "|—"
-                }
+                if (!has_part[d]) print "-|" d "|-|" disk_pt[d] "|-"
             }
-        }' "$TMP_DIR/parts_raw.tmp" > "$TMP_DIR/parts_rows.tmp"
-
-        while IFS='|' read -r part disk size pt pu; do
-            if [ "$HAVE_BLKID" -eq 1 ] && [ "$part" != "—" ]; then
+        }' "$TMP_DIR/parts_raw.tmp" | while IFS='|' read -r part disk size pt pu; do
+            if [ "$HAVE_BLKID" -eq 1 ] && [ "$part" != "-" ]; then
                 [ -z "$pu" ] && pu=$($SUDO env LC_ALL=C blkid -s PARTUUID -o value "$part" 2>/dev/null)
-                [ -z "$pt" ] && [ "$disk" != "—" ] && pt=$($SUDO env LC_ALL=C blkid -s PTTYPE -o value "$disk" 2>/dev/null)
-            elif [ "$HAVE_BLKID" -eq 1 ] && [ "$part" = "—" ] && [ -z "$pt" ] && [ "$disk" != "—" ]; then
-                pt=$($SUDO env LC_ALL=C blkid -s PTTYPE -o value "$disk" 2>/dev/null)
+                [ -z "$pt" ] && pt=$($SUDO env LC_ALL=C blkid -s PTTYPE -o value "$disk" 2>/dev/null)
             fi
-            part="${part:-—}"; disk="${disk:-—}"; size="${size:-—}"; pt="${pt:-—}"; pu="${pu:-—}"
-            printf "%s %s %s %s %s\n" "$(pad_col "$part" 14)" "$(pad_col "$disk" 12)" "$(pad_col "$size" 8)" "$(pad_col "$pt" 8)" "$pu"
-        done < "$TMP_DIR/parts_rows.tmp"
+            [ -z "$part" ] && part="-"
+            [ -z "$disk" ] && disk="-"
+            [ -z "$size" ] && size="-"
+            [ -z "$pt" ] && pt="-"
+            [ -z "$pu" ] && pu="-"
+            printf "%-14s %-12s %-8s %-8s %s\n" "$part" "$disk" "$size" "$pt" "$pu"
+        done
     } > "$TMP_DIR/parts.tmp"
 fi
 
-# --- 3. Файловые системы (ПР №4) ---
+# --- файловые системы ---
 if [ "$HAVE_LSBLK" -eq 1 ]; then
-    $SUDO env LC_ALL=C lsblk -fn -e7 -p -P -o NAME,TYPE,FSTYPE,UUID,LABEL,MOUNTPOINT,SIZE 2>/dev/null | parse_lsblk_kv "NAME,TYPE,FSTYPE,UUID,LABEL,MOUNTPOINT,SIZE" > "$TMP_DIR/fs_lsblk.tmp"
     LC_ALL=C df -hT -P 2>/dev/null > "$TMP_DIR/df_ht.tmp"
-
-    # Убираем дубликаты (LVM поверх нескольких PV) и внутренние скрытые подтома RAID
-    awk -F'|' '
-    !seen[$1]++ {
-        if ($2 == "lvm" && $1 ~ /_(rmeta|rimage|mlog|mimage)_[0-9]+$/) next
-        if ($2 == "disk" && $3 == "") next
-        print $0
-    }' "$TMP_DIR/fs_lsblk.tmp" > "$TMP_DIR/fs_uniq.tmp"
-
     {
         printf "%-28s %-12s %-38s %-16s %-8s %-8s %-6s %s\n" "DEVICE" "FSTYPE" "UUID" "LABEL" "SIZE" "USED" "USE%" "MOUNTPOINT"
-        while IFS='|' read -r dev dtype fstype uuid label mnt lsize; do
+        $SUDO env LC_ALL=C lsblk -fn -e7 -p -P -o NAME,TYPE,FSTYPE,UUID,LABEL,MOUNTPOINT,SIZE 2>/dev/null | \
+            awk -F'"' '!seen[$2]++ {
+                if ($4 == "lvm" && $2 ~ /_(rmeta|rimage|mlog|mimage)_[0-9]+$/) next
+                if ($4 == "disk" && $6 == "") next
+                print $2 "|" $6 "|" $8 "|" $10 "|" $12 "|" $14
+            }' | while IFS='|' read -r dev fstype uuid label mnt lsize; do
             if [ "$HAVE_BLKID" -eq 1 ] && [ -z "$fstype" ]; then
                 fstype=$($SUDO env LC_ALL=C blkid -s TYPE -o value "$dev" 2>/dev/null)
-            fi
-            if [ -n "$fstype" ]; then
-                if [ "$HAVE_BLKID" -eq 1 ] && [ -z "$uuid" ]; then
-                    uuid=$($SUDO env LC_ALL=C blkid -s UUID -o value "$dev" 2>/dev/null)
-                fi
-                if [ "$HAVE_BLKID" -eq 1 ] && [ -z "$label" ]; then
-                    label=$($SUDO env LC_ALL=C blkid -s LABEL -o value "$dev" 2>/dev/null)
-                fi
+                [ -z "$uuid" ] && uuid=$($SUDO env LC_ALL=C blkid -s UUID -o value "$dev" 2>/dev/null)
+                [ -z "$label" ] && label=$($SUDO env LC_ALL=C blkid -s LABEL -o value "$dev" 2>/dev/null)
             fi
 
             df_line=$(awk -v d="$dev" '$1 == d {print $3 "|" $4 "|" $6; exit}' "$TMP_DIR/df_ht.tmp")
@@ -298,55 +246,50 @@ if [ "$HAVE_LSBLK" -eq 1 ]; then
                 fs_used=$(echo "$df_line" | cut -d'|' -f2)
                 fs_usep=$(echo "$df_line" | cut -d'|' -f3)
             else
-                if [ -n "$fstype" ]; then
-                    fs_size="${lsize:-—}"
-                else
-                    fs_size="—"
-                fi
-                fs_used="—"
-                fs_usep="—"
+                fs_size="-"
+                [ -n "$fstype" ] && fs_size="$lsize"
+                fs_used="-"
+                fs_usep="-"
             fi
 
-            [ -z "$fstype" ] && fstype="—"
-            [ -z "$uuid" ] && uuid="—"
-            [ -z "$label" ] && label="—"
-            [ -z "$mnt" ] && mnt="—"
-
-            printf "%s %s %s %s %s %s %s %s\n" "$(pad_col "$dev" 28)" "$(pad_col "$fstype" 12)" "$(pad_col "$uuid" 38)" "$(pad_col "$label" 16)" "$(pad_col "$fs_size" 8)" "$(pad_col "$fs_used" 8)" "$(pad_col "$fs_usep" 6)" "$mnt"
-        done < "$TMP_DIR/fs_uniq.tmp"
+            [ -z "$fstype" ] && fstype="-"
+            [ -z "$uuid" ] && uuid="-"
+            [ -z "$label" ] && label="-"
+            [ -z "$fs_size" ] && fs_size="-"
+            [ -z "$mnt" ] && mnt="-"
+            printf "%-28s %-12s %-38s %-16s %-8s %-8s %-6s %s\n" "$dev" "$fstype" "$uuid" "$label" "$fs_size" "$fs_used" "$fs_usep" "$mnt"
+        done
     } > "$TMP_DIR/filesystems.tmp"
 fi
 
-# --- 4. Точки монтирования (ПР №4) ---
+# --- точки монтирования ---
 if [ "$HAVE_FINDMNT" -eq 1 ]; then
     {
         printf "%-28s %-20s %-10s %s\n" "SOURCE" "TARGET" "FSTYPE" "OPTIONS"
-        LC_ALL=C findmnt -rn -o SOURCE,TARGET,FSTYPE,OPTIONS 2>/dev/null | awk '$1 ~ /^\/dev\// {
-            src=$1; tgt=$2; fs=$3; opts=$4
-            printf "%-28s %-20s %-10s %s\n", src, tgt, fs, opts
-        }'
+        LC_ALL=C findmnt -rn -o SOURCE,TARGET,FSTYPE,OPTIONS 2>/dev/null | \
+            awk '$1 ~ /^\/dev\// {printf "%-28s %-20s %-10s %s\n", $1, $2, $3, $4}'
         echo ""
-        echo "Сверка с /etc/fstab (записи без смонтированной ФС):"
-        missing_fstab=0
+        echo "Сверка с /etc/fstab (не смонтировано):"
+        not_mounted=0
         if [ -r /etc/fstab ]; then
-            while read -r f_spec f_tgt f_type f_opts f_dump f_pass; do
-                case "$f_spec" in
+            while read -r spec tgt fstype opts dump pass; do
+                case "$spec" in
                     ""|\#*) continue ;;
                 esac
-                if [ "$f_type" = "swap" ] || [ "$f_tgt" = "none" ]; then
+                if [ "$fstype" = "swap" ] || [ "$tgt" = "none" ]; then
                     continue
                 fi
-                if ! LC_ALL=C findmnt -rn -M "$f_tgt" >/dev/null 2>&1; then
-                    echo "  [НЕ СМОНТИРОВАНО] $f_spec -> $f_tgt ($f_type, $f_opts)"
-                    missing_fstab=1
+                if ! LC_ALL=C findmnt -rn -M "$tgt" >/dev/null 2>&1; then
+                    echo "  [НЕ СМОНТИРОВАНО] $spec -> $tgt ($fstype, $opts)"
+                    not_mounted=1
                 fi
             done < /etc/fstab
         fi
-        [ "$missing_fstab" -eq 0 ] && echo "  (все файловые системы из /etc/fstab смонтированы)"
+        [ "$not_mounted" -eq 0 ] && echo "  (все записи из /etc/fstab смонтированы)"
     } > "$TMP_DIR/mounts.tmp"
 fi
 
-# --- 5. LVM (ПР №4) ---
+# --- LVM ---
 {
     has_lvm=0
     if command -v pvs >/dev/null 2>&1 && command -v vgs >/dev/null 2>&1 && command -v lvs >/dev/null 2>&1; then
@@ -364,7 +307,7 @@ fi
         echo "--- Физические тома (PV) ---"
         printf "%-14s %-8s %-6s %-6s %-10s %s\n" "PV" "VG" "FMT" "ATTR" "PSIZE" "PFREE"
         awk -F'|' '{
-            for (i=1; i<=NF; i++) { gsub(/^[ \t]+|[ \t]+$/, "", $i); if ($i == "") $i = "—" }
+            for (i=1; i<=NF; i++) { gsub(/^[ \t]+|[ \t]+$/, "", $i); if ($i == "") $i = "-" }
             printf "%-14s %-8s %-6s %-6s %-10s %s\n", $1, $2, $3, $4, $5, $6
         }' "$TMP_DIR/lvm_pvs.tmp"
 
@@ -372,7 +315,7 @@ fi
         echo "--- Группы томов (VG) ---"
         printf "%-10s %-4s %-4s %-4s %-8s %-10s %-10s %s\n" "VG" "#PV" "#LV" "#SN" "ATTR" "VSIZE" "VFREE" "PE_SIZE"
         awk -F'|' '{
-            for (i=1; i<=NF; i++) { gsub(/^[ \t]+|[ \t]+$/, "", $i); if ($i == "") $i = "—" }
+            for (i=1; i<=NF; i++) { gsub(/^[ \t]+|[ \t]+$/, "", $i); if ($i == "") $i = "-" }
             printf "%-10s %-4s %-4s %-4s %-8s %-10s %-10s %s\n", $1, $2, $3, $4, $5, $6, $7, $8
         }' "$TMP_DIR/lvm_vgs.tmp"
 
@@ -380,8 +323,8 @@ fi
         echo "--- Логические тома (LV) ---"
         printf "%-22s %-8s %-12s %-8s %-8s %-4s %-8s %-8s %s\n" "LV" "VG" "ATTR" "LSIZE" "TYPE" "STR" "STRSIZE" "CPY%" "DEVICES"
         awk -F'|' '{
-            for (i=1; i<=NF; i++) { gsub(/^[ \t]+|[ \t]+$/, "", $i); if ($i == "") $i = "—" }
-            printf "%-22s %-8s %-12s %-8s %-8s %-4s %-8s %-" (8 + ($8 == "—" ? 2 : 0)) "s %s\n", $1, $2, $3, $4, $5, $6, $7, $8, $9
+            for (i=1; i<=NF; i++) { gsub(/^[ \t]+|[ \t]+$/, "", $i); if ($i == "") $i = "-" }
+            printf "%-22s %-8s %-12s %-8s %-8s %-4s %-8s %-8s %s\n", $1, $2, $3, $4, $5, $6, $7, $8, $9
         }' "$TMP_DIR/lvm_lvs.tmp"
     fi
 } > "$TMP_DIR/lvm.tmp"
@@ -421,7 +364,7 @@ write_section "PCI Devices" "$TMP_DIR/pci.tmp"
 { cat "$TMP_DIR/pwd.tmp"; echo "Content:"; cat "$TMP_DIR/ls.tmp"; } > "$TMP_DIR/s_dir.tmp"
 write_section "Selected Dir and files" "$TMP_DIR/s_dir.tmp"
 
-# --- разделы безопасности (ПР №3) ---
+# --- разделы безопасности ---
 { cat "$TMP_DIR/users.tmp"; echo ""; echo "--- lslogins (для сравнения) ---"; cat "$TMP_DIR/lslogins.tmp" 2>/dev/null; } > "$TMP_DIR/s_users.tmp"
 write_section "Пользователи" "$TMP_DIR/s_users.tmp"
 write_section "Параметры sshd" "$TMP_DIR/sshd.tmp"
@@ -429,7 +372,7 @@ write_section "Топ-5 процессов по памяти" "$TMP_DIR/top5.tmp
 write_section "Подозрительные учётные записи" "$TMP_DIR/suspicious.tmp"
 write_section "Файлы с suid (/usr/bin, /usr/sbin)" "$TMP_DIR/suid.tmp"
 
-# --- разделы дисковой подсистемы (ПР №4) ---
+# --- разделы дисковой подсистемы ---
 write_section "Диски" "$TMP_DIR/disks.tmp"
 write_section "Разделы" "$TMP_DIR/parts.tmp"
 write_section "Файловые системы" "$TMP_DIR/filesystems.tmp"
