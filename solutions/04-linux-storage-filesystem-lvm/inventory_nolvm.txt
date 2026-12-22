@@ -2,7 +2,7 @@
 Версия формата отчёта: v4
 
 ===Date and host===
-Tue Dec  8 19:20:00 EST 2026
+Tue Dec 22 06:03:56 PM EST 2026
 db
 
 ===OS and Kernel===
@@ -13,11 +13,13 @@ Kernel: Linux 6.12.94+deb13-amd64 x86_64
 Selected user:
 root
 Active users:
-obama    sshd         2026-12-08 19:05 (10.0.2.2)
+obama    sshd         2026-12-22 18:03 (10.0.2.2)
+sddm     seat0        2026-12-22 18:03 (:0)
+sddm     tty2         2026-12-22 18:03 (:0)
 
 ===CPU and Memory===
 CPU Model: AMD Ryzen 7 8845HS w/ Radeon 780M Graphics
-CPU MHz: 3792.608
+CPU MHz: 3792.644
 Cores: 4
 Cache:
 L1d cache:                               128 KiB (4 instances)
@@ -48,7 +50,7 @@ BIOS Date: 12/01/2006
 /home/saa-1
 Content:
 total 96
-drwx------  6 saa-1 saa-1  4096 Dec  8 19:20 .
+drwx------  6 saa-1 saa-1  4096 Dec 22 18:03 .
 drwxr-xr-x 10 root  root   4096 Nov 10 14:34 ..
 -rw-------  1 saa-1 saa-1   920 Nov 25 02:40 .bash_history
 -rw-r--r--  1 saa-1 saa-1   220 Nov 10 13:27 .bash_logout
@@ -58,13 +60,13 @@ drwx------  3 saa-1 saa-1  4096 Nov 25 00:15 .config
 lrwxrwxrwx  1 saa-1 saa-1     5 Nov 10 13:27 .face.icon -> .face
 drwx------  4 saa-1 saa-1  4096 Nov 10 13:49 .local
 -rw-------  1 saa-1 saa-1     0 Nov 24 23:26 nohup.out
-drwxrwxr-x  4 saa-1 saa-1  4096 Dec  8 19:20 PASSPORT
+drwxrwxr-x  4 saa-1 saa-1  4096 Nov 25 01:03 PASSPORT
 -rw-r--r--  1 saa-1 saa-1   807 Nov 10 13:27 .profile
 -rwxrwxr-x  1 saa-1 saa-1  1031 Nov 10 14:33 script31
 -rwxrwxr-x  1 saa-1 saa-1   211 Nov 24 16:32 script32
 -rw-rw-r--  1 saa-1 saa-1   195 Nov 24 23:27 script32.log
 -rwxrwxr-x  1 saa-1 saa-1  7947 Nov 25 01:03 script_passport_v3.sh
--rwxr-xr-x  1 saa-1 saa-1 18750 Dec  8 19:20 script_passport_v4.sh
+-rwxr-xr-x  1 saa-1 saa-1 16455 Dec 22 18:03 script_passport_v4.sh
 drwx------  2 saa-1 saa-1  4096 Nov 24 16:30 .ssh
 -rw-r--r--  1 saa-1 saa-1     0 Nov 25 01:35 .sudo_as_admin_successful
 -rw-r--r--  1 saa-1 saa-1     9 Nov 10 13:49 t1.txt
@@ -73,10 +75,10 @@ drwx------  2 saa-1 saa-1  4096 Nov 24 16:30 .ssh
 ===Пользователи===
 USER         UID    GROUPS                                   LAST LOGIN                   PASSWORD CHANGED
 root         0      root                                     pts/4 Wed Nov 25 01:03:34 -0500 2026 Nov 10, 2026
-obama        1000   obama,cdrom,floppy,sudo,audio,dip,video,plugdev,users,netdev,scanner,bluetooth,lpadmin ssh 10.0.2.2 Tue Dec 8 19:05:00 -0500 2026 Sep 09, 2026
+obama        1000   obama,cdrom,floppy,sudo,audio,dip,video,plugdev,users,netdev,scanner,bluetooth,lpadmin ssh 10.0.2.2 Tue Dec 22 18:03:56 -0500 2026 Sep 09, 2026
 saa-1        1001   saa-1,sudo,users                         ssh 10.0.2.2 Tue Dec 8 19:35:41 -0500 2026 Nov 24, 2026
 u1           1002   u1,users,project                         pts/3 Tue Nov 24 23:21:47 -0500 2026 Nov 10, 2026
-u2           1003   u2,users,project                         Tue Dec 8 19:15:00 -0500 2026 Nov 25, 2026
+u2           1003   u2,users,project                         pts/4 Wed Nov 25 01:03:34 -0500 2026 Nov 25, 2026
 u3           1004   u3,users,project                         tty5 Wed Nov 25 00:14:55 -0500 2026 Nov 10, 2026
 u4           1005   u4,users,sec2ro                          Tue Nov 24 16:30:48 -0500 2026 Nov 10, 2026
 u5           1006   u5,users,sec2ro                          Tue Nov 24 16:30:25 -0500 2026 Nov 10, 2026
@@ -85,7 +87,7 @@ saa          1009   saa,users                                pts/1 Tue Nov 24 15
 --- lslogins (для сравнения) ---
 USER   UID  LAST-LOGIN  PWD-CHANGE
 root     0 Nov10/13:41 Nov09/19:00
-obama 1000       18:49 Sep08/20:00
+obama 1000 Dec08/18:49 Sep08/20:00
 saa-1 1001 Nov24/23:37 Nov23/19:00
 u1    1002 Nov24/23:21 Nov09/19:00
 u2    1003 Nov10/12:07 Nov24/19:00
@@ -104,11 +106,11 @@ passwordauthentication   no             (задан явно в конфигур
 
 ===Топ-5 процессов по памяти===
     PID    PPID USER     %MEM CMD
-   2182    2149 sddm      5.7 /usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-OjlLaU --theme /usr/share/sddm/themes/debian-theme
-   2141    2127 root      1.1 /usr/lib/xorg/Xorg -nolisten tcp -background none -seat seat0 vt2 -auth /run/sddm/xauth_MeOfUz -noreset -displayfd 16
-   2149    2127 root      0.4 /usr/lib/x86_64-linux-gnu/sddm/sddm-helper --socket /tmp/sddm-auth-b15e5f7d-a625-4aef-babf-dd7f393a8833 --id 2 --start /usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-OjlLaU --theme /usr/share/sddm/themes/debian-theme --user sddm --greeter
-   2127       1 root      0.4 /usr/bin/sddm
-   2101    1825 obama     0.3 /usr/bin/dbus-daemon --session --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+   2105    2073 sddm      5.0 /usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-kUQLCv --theme /usr/share/sddm/themes/debian-theme
+   2064    2050 root      1.1 /usr/lib/xorg/Xorg -nolisten tcp -background none -seat seat0 vt2 -auth /run/sddm/xauth_JSDpcv -noreset -displayfd 16
+   2073    2050 root      0.4 /usr/lib/x86_64-linux-gnu/sddm/sddm-helper --socket /tmp/sddm-auth-47bb1be1-33e7-46e5-bd1b-3d8d443a0a66 --id 2 --start /usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-kUQLCv --theme /usr/share/sddm/themes/debian-theme --user sddm --greeter
+   2050       1 root      0.4 /usr/bin/sddm
+    800       1 root      0.3 /usr/sbin/NetworkManager --no-daemon
 
 ===Подозрительные учётные записи===
 Пользователи с пустым паролем в /etc/shadow:
@@ -131,32 +133,32 @@ passwordauthentication   no             (задан явно в конфигур
 -rwsr-xr-- 1 root dip 428424 Feb 17  2025 /usr/sbin/pppd
 
 ===Диски===
-DEVICE       SIZE     SECTOR_B     SECTORS        MODEL
-/dev/sda     2G       512          4194304        VBOX HARDDISK
-/dev/sdb     20G      512          41943040       VBOX HARDDISK
+DEVICE       SIZE     SECTOR_B   SECTORS      MODEL
+/dev/sda     20G      512        41943040     VBOX HARDDISK
+/dev/sdb     2G       512        4194304      VBOX HARDDISK
 
 ===Разделы===
 PARTITION      DISK         SIZE     PTTYPE   PARTUUID
-/dev/sda1      /dev/sda     2G       gpt      833ac0b0-42b3-4860-b7bf-1b097dfcc036
-/dev/sdb1      /dev/sdb     18.9G    dos      aa67e7a9-01
-/dev/sdb2      /dev/sdb     1K       dos      aa67e7a9-02
-/dev/sdb5      /dev/sdb     1.1G     dos      aa67e7a9-05
+/dev/sda1      /dev/sda     18.9G    dos      aa67e7a9-01
+/dev/sda2      /dev/sda     1K       dos      aa67e7a9-02
+/dev/sda5      /dev/sda     1.1G     dos      aa67e7a9-05
+/dev/sdb1      /dev/sdb     2G       gpt      833ac0b0-42b3-4860-b7bf-1b097dfcc036
 
 ===Файловые системы===
 DEVICE                       FSTYPE       UUID                                   LABEL            SIZE     USED     USE%   MOUNTPOINT
-/dev/sda1                    ext4         106289c5-7301-4704-b93b-ad6bc636df3a   —                2.0G     284K     1%     /mnt/disk1
-/dev/sdb1                    ext4         c8a937e2-877d-4042-8600-e0a3bcc53f2e   —                19G      7.0G     40%    /
-/dev/sdb2                    —            —                                      —                —        —        —      —
-/dev/sdb5                    swap         a9b8f478-886c-4869-a2e1-5febdf3d01fa   —                1.1G     —        —      [SWAP]
-/dev/sr0                     iso9660      2026-08-13-20-53-28-46                 VBox_GAs_7.2.16  50.6M    —        —      —
+/dev/sda1                    ext4         c8a937e2-877d-4042-8600-e0a3bcc53f2e   -                19G      6.9G     40%    /
+/dev/sda2                    -            -                                      -                -        -        -      -
+/dev/sda5                    swap         a9b8f478-886c-4869-a2e1-5febdf3d01fa   -                1.1G     -        -      [SWAP]
+/dev/sdb1                    ext4         106289c5-7301-4704-b93b-ad6bc636df3a   -                2G       -        -      -
+/dev/sr0                     iso9660      2026-08-13-20-53-28-46                 VBox_GAs_7.2.16  50.6M    -        -      -
 
 ===Точки монтирования===
 SOURCE                       TARGET               FSTYPE     OPTIONS
-/dev/sdb1                    /                    ext4       rw,relatime,errors=remount-ro
-/dev/sda1                    /mnt/disk1           ext4       rw,relatime
+/dev/sda1                    /                    ext4       rw,relatime,errors=remount-ro
 
-Сверка с /etc/fstab (записи без смонтированной ФС):
+Сверка с /etc/fstab (не смонтировано):
   [НЕ СМОНТИРОВАНО] /dev/sr0 -> /media/cdrom0 (udf,iso9660, user,noauto)
 
 ===LVM===
 LVM не используется
+
