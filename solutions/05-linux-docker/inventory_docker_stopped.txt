@@ -1,0 +1,296 @@
+Отчёт сформирован в режиме: root (для чтения /etc/shadow, sshd -T, chage, blockdev, blkid, LVM и Docker нужны root или sudo)
+Версия формата отчёта: v5
+
+===Date and host===
+Tue Dec 22 10:42:58 PM EST 2026
+db
+
+===OS and Kernel===
+OS: Debian GNU/Linux 13 (trixie)
+Kernel: Linux 6.12.94+deb13-amd64 x86_64
+
+===User Info===
+Selected user:
+root
+Active users:
+obama    sshd         2026-12-22 22:42 (10.0.2.2)
+sddm     seat0        2026-12-22 22:41 (:0)
+sddm     tty2         2026-12-22 22:41 (:0)
+
+===CPU and Memory===
+CPU Model: AMD Ryzen 7 8845HS w/ Radeon 780M Graphics
+CPU MHz: 3792.644
+Cores: 4
+Cache:
+L1d cache:                               128 KiB (4 instances)
+L1i cache:                               128 KiB (4 instances)
+L2 cache:                                4 MiB (4 instances)
+L3 cache:                                64 MiB (4 instances)
+MemTotal:        6066564 kB
+
+===Motherboard and BIOS===
+Board: VirtualBox
+BIOS Version: VirtualBox
+BIOS Date: 12/01/2006
+
+===PCI Devices===
+00:00.0 Host bridge: Intel Corporation 440FX - 82441FX PMC [Natoma] (rev 02)
+00:01.0 ISA bridge: Intel Corporation 82371SB PIIX3 ISA [Natoma/Triton II]
+00:01.1 IDE interface: Intel Corporation 82371AB/EB/MB PIIX4 IDE (rev 01)
+00:02.0 VGA compatible controller: VMware SVGA II Adapter
+00:03.0 Ethernet controller: Intel Corporation 82540EM Gigabit Ethernet Controller (rev 02)
+00:04.0 System peripheral: InnoTek Systemberatung GmbH VirtualBox Guest Service
+00:05.0 Multimedia audio controller: Intel Corporation 82801AA AC'97 Audio Controller (rev 01)
+00:06.0 USB controller: Apple Inc. KeyLargo/Intrepid USB
+00:07.0 Bridge: Intel Corporation 82371AB/EB/MB PIIX4 ACPI (rev 08)
+00:0b.0 USB controller: Intel Corporation 82801FB/FBM/FR/FW/FRW (ICH6 Family) USB2 EHCI Controller
+00:0d.0 SATA controller: Intel Corporation 82801HM/HEM (ICH8M/ICH8M-E) SATA Controller [AHCI mode] (rev 02)
+
+===Selected Dir and files===
+/home/saa-1
+Content:
+total 108
+drwx------  6 saa-1 saa-1  4096 Dec 22 18:21 .
+drwxr-xr-x 10 root  root   4096 Nov 10 14:34 ..
+-rw-------  1 saa-1 saa-1   920 Nov 25 02:40 .bash_history
+-rw-r--r--  1 saa-1 saa-1   220 Nov 10 13:27 .bash_logout
+-rw-r--r--  1 saa-1 saa-1  3526 Nov 10 13:27 .bashrc
+drwx------  3 saa-1 saa-1  4096 Nov 25 00:15 .config
+-rw-r--r--  1 saa-1 saa-1  5290 Nov 10 13:27 .face
+lrwxrwxrwx  1 saa-1 saa-1     5 Nov 10 13:27 .face.icon -> .face
+drwx------  4 saa-1 saa-1  4096 Nov 10 13:49 .local
+-rw-------  1 saa-1 saa-1     0 Nov 24 23:26 nohup.out
+drwxrwxr-x  4 obama obama  4096 Dec 22 19:51 PASSPORT
+-rw-r--r--  1 saa-1 saa-1   807 Nov 10 13:27 .profile
+-rwxrwxr-x  1 saa-1 saa-1  1031 Nov 10 14:33 script31
+-rwxrwxr-x  1 saa-1 saa-1   211 Nov 24 16:32 script32
+-rw-rw-r--  1 saa-1 saa-1   195 Nov 24 23:27 script32.log
+-rwxrwxr-x  1 saa-1 saa-1  7947 Nov 25 01:03 script_passport_v3.sh
+-rwxr-xr-x  1 saa-1 saa-1 16455 Dec 22 18:02 script_passport_v4.sh
+-rwxr-xr-x  1 saa-1 saa-1 11562 Dec 22 22:42 script_passport_v5.sh
+drwx------  2 saa-1 saa-1  4096 Nov 24 16:30 .ssh
+-rw-r--r--  1 saa-1 saa-1     0 Nov 25 01:35 .sudo_as_admin_successful
+-rw-r--r--  1 saa-1 saa-1     9 Nov 10 13:49 t1.txt
+-rw-rw-r--  1 saa-1 saa-1    10 Nov 10 13:50 t2.txt
+
+===Пользователи===
+USER         UID    GROUPS                                   LAST LOGIN                   PASSWORD CHANGED
+root         0      root                                     pts/4 Wed Nov 25 01:03:34 -0500 2026 Nov 10, 2026
+obama        1000   obama,cdrom,floppy,sudo,audio,dip,video,plugdev,users,netdev,scanner,bluetooth,lpadmin Tue Dec 22 22:42:49 -0500 2026 Sep 09, 2026
+saa-1        1001   saa-1,sudo,users                         ssh 10.0.2.2 Tue Dec 22 22:11:34 -0500 2026 Nov 24, 2026
+u1           1002   u1,users,project                         pts/3 Tue Nov 24 23:21:47 -0500 2026 Nov 10, 2026
+u2           1003   u2,users,project                         Tue Dec 22 22:11:22 -0500 2026 Nov 25, 2026
+u3           1004   u3,users,project                         tty5 Wed Nov 25 00:14:55 -0500 2026 Nov 10, 2026
+u4           1005   u4,users,sec2ro                          Tue Nov 24 16:30:48 -0500 2026 Nov 10, 2026
+u5           1006   u5,users,sec2ro                          Tue Nov 24 16:30:25 -0500 2026 Nov 10, 2026
+saa          1009   saa,users                                pts/1 Tue Nov 24 15:16:48 -0500 2026 Nov 24, 2026
+
+--- lslogins (для сравнения) ---
+USER   UID  LAST-LOGIN  PWD-CHANGE
+root     0 Nov10/13:41 Nov09/19:00
+obama 1000 Dec08/18:49 Sep08/20:00
+saa-1 1001 Nov24/23:37 Nov23/19:00
+u1    1002 Nov24/23:21 Nov09/19:00
+u2    1003 Nov10/12:07 Nov24/19:00
+u3    1004 Nov24/15:10 Nov09/19:00
+u4    1005 Nov24/16:30 Nov09/19:00
+u5    1006 Nov24/16:30 Nov09/19:00
+saa   1009 Nov24/15:16 Nov23/19:00
+
+===Параметры sshd===
+port                     22             (значение по умолчанию)
+logingracetime           30             (задан явно в конфигурации)
+maxauthtries             2              (задан явно в конфигурации)
+permitrootlogin          no             (задан явно в конфигурации)
+pubkeyauthentication     yes            (задан явно в конфигурации)
+passwordauthentication   no             (задан явно в конфигурации)
+
+===Топ-5 процессов по памяти===
+    PID    PPID USER     %MEM CMD
+   2566    2490 sddm      5.0 /usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-EkwXbr --theme /usr/share/sddm/themes/debian-theme
+   2217    2192 root      1.0 /usr/lib/xorg/Xorg -nolisten tcp -background none -seat seat0 vt2 -auth /run/sddm/xauth_LTqRHk -noreset -displayfd 16
+   1066       1 root      1.0 /usr/bin/containerd
+   2490    2192 root      0.4 /usr/lib/x86_64-linux-gnu/sddm/sddm-helper --socket /tmp/sddm-auth-169f277d-5651-4c24-a06f-e3ae5425d6f4 --id 2 --start /usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-EkwXbr --theme /usr/share/sddm/themes/debian-theme --user sddm --greeter
+    388       1 root      0.4 /usr/lib/systemd/systemd-journald
+
+===Подозрительные учётные записи===
+Пользователи с пустым паролем в /etc/shadow:
+  (нет)
+Пользователи с UID 0, кроме root:
+  (нет)
+
+===Файлы с suid (/usr/bin, /usr/sbin)===
+-rwsr-xr-x 1 root root 306456 Apr 11  2026 /usr/bin/sudo
+-rwsr-xr-x 1 root root 118168 Apr 19  2025 /usr/bin/passwd
+-rwsr-xr-x 1 root root 84360 Jul 31 11:34 /usr/bin/su
+-rwsr-xr-x 1 root root 70888 Apr 19  2025 /usr/bin/chfn
+-rwsr-xr-x 1 root root 72072 Jul 31 11:34 /usr/bin/mount
+-rwsr-xr-x 1 root root 52936 Apr 19  2025 /usr/bin/chsh
+-rwsr-xr-x 1 root root 166848 Apr 16  2026 /usr/bin/ntfs-3g
+-rwsr-xr-x 1 root root 88568 Apr 19  2025 /usr/bin/gpasswd
+-rwsr-xr-x 1 root root 55688 Jul 31 11:34 /usr/bin/umount
+-rwsr-xr-x 1 root root 18816 Jul 31 11:34 /usr/bin/newgrp
+-rwsr-xr-x 1 root root 39224 Jul 16  2025 /usr/bin/fusermount3
+-rwsr-xr-- 1 root dip 428424 Feb 17  2025 /usr/sbin/pppd
+
+===Диски===
+sda   20G VBOX HARDDISK
+sdb    2G VBOX HARDDISK
+sdc    2G VBOX HARDDISK
+sdd    2G VBOX HARDDISK
+sde    2G VBOX HARDDISK
+sdf    2G VBOX HARDDISK
+sdg    2G VBOX HARDDISK
+sdh    2G VBOX HARDDISK
+sdi    2G VBOX HARDDISK
+sr0 50.6M VBOX CD-ROM
+
+/dev/sda: сектор=512 байт, секторов=41943040
+/dev/sdb: сектор=512 байт, секторов=4194304
+/dev/sdc: сектор=512 байт, секторов=4194304
+/dev/sdd: сектор=512 байт, секторов=4194304
+/dev/sde: сектор=512 байт, секторов=4194304
+/dev/sdf: сектор=512 байт, секторов=4194304
+/dev/sdg: сектор=512 байт, секторов=4194304
+/dev/sdh: сектор=512 байт, секторов=4194304
+/dev/sdi: сектор=512 байт, секторов=4194304
+
+===Разделы===
+NAME                        PKNAME TYPE  SIZE PTTYPE PARTUUID
+sda                                disk   20G dos    
+├─sda1                      sda    part 18.9G dos    aa67e7a9-01
+├─sda2                      sda    part    1K dos    aa67e7a9-02
+└─sda5                      sda    part  1.1G dos    aa67e7a9-05
+sdb                                disk    2G gpt    
+└─sdb1                      sdb    part    2G gpt    18b8beda-306c-4a01-9fd8-4349c68c3619
+  └─gr01-lv_linear          sdb1   lvm     4G        
+sdc                                disk    2G gpt    
+└─sdc1                      sdc    part    2G gpt    e92a8d13-6624-4364-af5c-75f6e5559c13
+  └─gr01-lv_linear          sdc1   lvm     4G        
+sdd                                disk    2G gpt    
+└─sdd1                      sdd    part    2G gpt    833ac0b0-42b3-4860-b7bf-1b097dfcc036
+sde                                disk    2G gpt    
+└─sde1                      sde    part    2G gpt    c0020f2d-e321-48cd-841b-eb2f5302db12
+  └─gr02-lv_stripe          sde1   lvm     4G        
+sdf                                disk    2G gpt    
+└─sdf1                      sdf    part    2G gpt    33617a14-7a0a-459e-9e3a-d240f5548175
+  └─gr02-lv_stripe          sdf1   lvm     4G        
+sdg                                disk    2G gpt    
+└─sdg1                      sdg    part    2G gpt    108de6d3-2397-49c0-a8fa-c0d31a6d1a95
+  ├─gr03-lv_mirror_rmeta_0  sdg1   lvm     4M        
+  │ └─gr03-lv_mirror        dm-2   lvm     1G        
+  └─gr03-lv_mirror_rimage_0 sdg1   lvm     1G        
+    └─gr03-lv_mirror        dm-3   lvm     1G        
+sdh                                disk    2G gpt    
+└─sdh1                      sdh    part    2G gpt    377d259c-b4db-4bb3-9de3-bcfd5b19a073
+  └─gr01-lv_linear          sdh1   lvm     4G        
+sdi                                disk    2G gpt    
+└─sdi1                      sdi    part    2G gpt    0b985b47-f8b0-452f-955d-bfe04e99bd60
+  ├─gr03-lv_mirror_rmeta_1  sdi1   lvm     4M        
+  │ └─gr03-lv_mirror        dm-4   lvm     1G        
+  └─gr03-lv_mirror_rimage_1 sdi1   lvm     1G        
+    └─gr03-lv_mirror        dm-5   lvm     1G        
+sr0                                rom  50.6M        
+
+/dev/mapper/gr02-lv_stripe: UUID="fbcb4174-5e12-4be7-8d6b-14f3821dc8f7" BLOCK_SIZE="4096" TYPE="ext4"
+/dev/sdf1: UUID="gkes3W-Cv77-hoif-iHHV-ZKp0-0PPQ-Cauddf" TYPE="LVM2_member" PARTUUID="33617a14-7a0a-459e-9e3a-d240f5548175"
+/dev/sdd1: UUID="106289c5-7301-4704-b93b-ad6bc636df3a" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="833ac0b0-42b3-4860-b7bf-1b097dfcc036"
+/dev/sdb1: UUID="ehNMrs-MEpJ-vyET-Azjm-MsWz-ryto-HR1g9W" TYPE="LVM2_member" PARTUUID="18b8beda-306c-4a01-9fd8-4349c68c3619"
+/dev/mapper/gr03-lv_mirror: UUID="a5a0e99a-ecfc-4fe8-901a-588fa23ec6f3" BLOCK_SIZE="4096" TYPE="ext4"
+/dev/sdi1: UUID="1k5cYc-OyZC-L8L3-EnDG-6sdm-SBAW-rcyOle" TYPE="LVM2_member" PARTUUID="0b985b47-f8b0-452f-955d-bfe04e99bd60"
+/dev/sr0: BLOCK_SIZE="2048" UUID="2026-08-13-20-53-28-46" LABEL="VBox_GAs_7.2.16" TYPE="iso9660"
+/dev/sdg1: UUID="F0G5fi-teiO-qwjN-Dqcy-9CAu-yrFi-xCUN2n" TYPE="LVM2_member" PARTUUID="108de6d3-2397-49c0-a8fa-c0d31a6d1a95"
+/dev/mapper/gr01-lv_linear: UUID="7aecd681-a1a2-4c0a-9c5b-233b13a4dcb8" BLOCK_SIZE="4096" TYPE="ext4"
+/dev/sde1: UUID="mZvjOf-29oK-GgGr-QgP6-A6oc-RVaA-tIccAb" TYPE="LVM2_member" PARTUUID="c0020f2d-e321-48cd-841b-eb2f5302db12"
+/dev/sdc1: UUID="VO5LFL-FgsG-pPC0-jmfA-onw2-ZbiS-JDko8u" TYPE="LVM2_member" PARTUUID="e92a8d13-6624-4364-af5c-75f6e5559c13"
+/dev/sda5: UUID="a9b8f478-886c-4869-a2e1-5febdf3d01fa" TYPE="swap" PARTUUID="aa67e7a9-05"
+/dev/sda1: UUID="c8a937e2-877d-4042-8600-e0a3bcc53f2e" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="aa67e7a9-01"
+/dev/mapper/gr03-lv_mirror_rimage_1: UUID="a5a0e99a-ecfc-4fe8-901a-588fa23ec6f3" BLOCK_SIZE="4096" TYPE="ext4"
+/dev/mapper/gr03-lv_mirror_rimage_0: UUID="a5a0e99a-ecfc-4fe8-901a-588fa23ec6f3" BLOCK_SIZE="4096" TYPE="ext4"
+/dev/sdh1: UUID="NCyejR-3MmJ-Or20-UZpa-D7h4-Pc62-NCZvPA" TYPE="LVM2_member" PARTUUID="377d259c-b4db-4bb3-9de3-bcfd5b19a073"
+
+===Файловые системы===
+NAME                        FSTYPE      FSVER            LABEL           UUID                                   FSAVAIL FSUSE% MOUNTPOINTS
+sda                                                                                                                            
+├─sda1                      ext4        1.0                              c8a937e2-877d-4042-8600-e0a3bcc53f2e      7.2G    56% /
+├─sda2                                                                                                                         
+└─sda5                      swap        1                                a9b8f478-886c-4869-a2e1-5febdf3d01fa                  [SWAP]
+sdb                                                                                                                            
+└─sdb1                      LVM2_member LVM2 001                         ehNMrs-MEpJ-vyET-Azjm-MsWz-ryto-HR1g9W                
+  └─gr01-lv_linear          ext4        1.0                              7aecd681-a1a2-4c0a-9c5b-233b13a4dcb8      3.7G     0% /mnt/vol1
+sdc                                                                                                                            
+└─sdc1                      LVM2_member LVM2 001                         VO5LFL-FgsG-pPC0-jmfA-onw2-ZbiS-JDko8u                
+  └─gr01-lv_linear          ext4        1.0                              7aecd681-a1a2-4c0a-9c5b-233b13a4dcb8      3.7G     0% /mnt/vol1
+sdd                                                                                                                            
+└─sdd1                      ext4        1.0                              106289c5-7301-4704-b93b-ad6bc636df3a                  
+sde                                                                                                                            
+└─sde1                      LVM2_member LVM2 001                         mZvjOf-29oK-GgGr-QgP6-A6oc-RVaA-tIccAb                
+  └─gr02-lv_stripe          ext4        1.0                              fbcb4174-5e12-4be7-8d6b-14f3821dc8f7      3.6G     0% /mnt/vol2
+sdf                                                                                                                            
+└─sdf1                      LVM2_member LVM2 001                         gkes3W-Cv77-hoif-iHHV-ZKp0-0PPQ-Cauddf                
+  └─gr02-lv_stripe          ext4        1.0                              fbcb4174-5e12-4be7-8d6b-14f3821dc8f7      3.6G     0% /mnt/vol2
+sdg                                                                                                                            
+└─sdg1                      LVM2_member LVM2 001                         F0G5fi-teiO-qwjN-Dqcy-9CAu-yrFi-xCUN2n                
+  ├─gr03-lv_mirror_rmeta_0                                                                                                     
+  │ └─gr03-lv_mirror        ext4        1.0                              a5a0e99a-ecfc-4fe8-901a-588fa23ec6f3    905.9M     0% /mnt/vol3
+  └─gr03-lv_mirror_rimage_0                                                                                                    
+    └─gr03-lv_mirror        ext4        1.0                              a5a0e99a-ecfc-4fe8-901a-588fa23ec6f3    905.9M     0% /mnt/vol3
+sdh                                                                                                                            
+└─sdh1                      LVM2_member LVM2 001                         NCyejR-3MmJ-Or20-UZpa-D7h4-Pc62-NCZvPA                
+  └─gr01-lv_linear          ext4        1.0                              7aecd681-a1a2-4c0a-9c5b-233b13a4dcb8      3.7G     0% /mnt/vol1
+sdi                                                                                                                            
+└─sdi1                      LVM2_member LVM2 001                         1k5cYc-OyZC-L8L3-EnDG-6sdm-SBAW-rcyOle                
+  ├─gr03-lv_mirror_rmeta_1                                                                                                     
+  │ └─gr03-lv_mirror        ext4        1.0                              a5a0e99a-ecfc-4fe8-901a-588fa23ec6f3    905.9M     0% /mnt/vol3
+  └─gr03-lv_mirror_rimage_1                                                                                                    
+    └─gr03-lv_mirror        ext4        1.0                              a5a0e99a-ecfc-4fe8-901a-588fa23ec6f3    905.9M     0% /mnt/vol3
+sr0                         iso9660     Joliet Extension VBox_GAs_7.2.16 2026-08-13-20-53-28-46                                
+
+Filesystem                 Type  Size  Used Avail Use% Mounted on
+/dev/sda1                  ext4   19G   11G  7.3G  59% /
+/dev/mapper/gr03-lv_mirror ext4  974M  284K  906M   1% /mnt/vol3
+/dev/mapper/gr01-lv_linear ext4  3.9G  796K  3.7G   1% /mnt/vol1
+/dev/mapper/gr02-lv_stripe ext4  3.9G  1.1M  3.7G   1% /mnt/vol2
+
+===Точки монтирования===
+SOURCE                     TARGET                                    FSTYPE      OPTIONS
+/dev/sda1                  /                                         ext4        rw,relatime,errors=remount-ro
+/dev/mapper/gr03-lv_mirror /mnt/vol3                                 ext4        rw,relatime
+/dev/mapper/gr01-lv_linear /mnt/vol1                                 ext4        rw,relatime
+/dev/mapper/gr02-lv_stripe /mnt/vol2                                 ext4        rw,relatime,stripe=32
+
+Не смонтировано из /etc/fstab:
+  /dev/sr0 -> /media/cdrom0 (udf,iso9660)
+
+===LVM===
+--- PV ---
+  PV         VG   Fmt  Attr PSize  PFree   
+  /dev/sdb1  gr01 lvm2 a--  <2.00g       0 
+  /dev/sdc1  gr01 lvm2 a--  <2.00g       0 
+  /dev/sde1  gr02 lvm2 a--  <2.00g       0 
+  /dev/sdf1  gr02 lvm2 a--  <2.00g       0 
+  /dev/sdg1  gr03 lvm2 a--  <2.00g 1016.00m
+  /dev/sdh1  gr01 lvm2 a--  <2.00g   <1.99g
+  /dev/sdi1  gr03 lvm2 a--  <2.00g 1016.00m
+
+--- VG ---
+  VG   #PV #LV #SN Attr   VSize  VFree 
+  gr01   3   1   0 wz--n- <5.99g <1.99g
+  gr02   2   1   0 wz--n-  3.99g     0 
+  gr03   2   1   0 wz--n-  3.99g  1.98g
+
+--- LV ---
+  LV                   VG   Attr       LSize Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert Type    Devices                                    
+  lv_linear            gr01 -wi-ao---- 4.00g                                                     linear  /dev/sdb1(0)                               
+  lv_linear            gr01 -wi-ao---- 4.00g                                                     linear  /dev/sdc1(0)                               
+  lv_linear            gr01 -wi-ao---- 4.00g                                                     linear  /dev/sdh1(0)                               
+  lv_stripe            gr02 -wi-ao---- 3.99g                                                     striped /dev/sde1(0),/dev/sdf1(0)                  
+  lv_mirror            gr03 rwi-aor--- 1.00g                                    100.00           raid1   lv_mirror_rimage_0(0),lv_mirror_rimage_1(0)
+  [lv_mirror_rimage_0] gr03 iwi-aor--- 1.00g                                                     linear  /dev/sdg1(1)                               
+  [lv_mirror_rimage_1] gr03 iwi-aor--- 1.00g                                                     linear  /dev/sdi1(1)                               
+  [lv_mirror_rmeta_0]  gr03 ewi-aor--- 4.00m                                                     linear  /dev/sdg1(0)                               
+  [lv_mirror_rmeta_1]  gr03 ewi-aor--- 4.00m                                                     linear  /dev/sdi1(0)                               
+
+===Docker===
+Docker установлен, служба не запущена
+
